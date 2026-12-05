@@ -1,0 +1,21 @@
+name: Verify a signed hbay model lock
+description: Fetch and verify model files pinned by a signed hb.lock
+inputs:
+  lock:
+    description: Path to the signed hb.lock in the checked-out repository
+    default: hb.lock
+  publisher-jwks:
+    description: Path to the independently trusted publisher JWKS
+    required: true
+  model-dir:
+    description: Destination directory for verified files
+    default: models
+runs:
+  using: composite
+  steps:
+    - name: Fetch and verify signed model files
+      uses: barneywohl/homebrew-hbay/verify-model-lock@f9f3e93252c2a612eaddfa2a1e9c90782e82f4e3
+      with:
+        lock: ${{ inputs.lock }}
+        publisher-jwks: ${{ inputs.publisher-jwks }}
+        model-dir: ${{ inputs.model-dir }}
